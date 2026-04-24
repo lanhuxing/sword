@@ -1,0 +1,24 @@
+{
+  "name": "sword",
+  "version": "1.0.0",
+  "description": "七种武器 — 古龙武侠×方法论编程辅助，以七种品质对抗 AI 编程的认知偏差，支持 15+ AI Coding 工具",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "install:tool": "node install.mjs --tool",
+    "install:all": "node install.mjs --all",
+    "list": "node install.mjs --list"
+  },
+  "keywords": [
+    "ai-coding",
+    "methodology",
+    "prompt-engineering",
+    "claude-code",
+    "cursor",
+    "cline",
+    "skills",
+    "seven-weapons",
+    "gulong"
+  ],
+  "license": "MIT"
+}

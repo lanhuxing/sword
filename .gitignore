@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.log
+.claude/
+
+# 本地安装测试产物
+.clinerules/
+.cursor/
+.droid/
+.kilo/
+.lingma/
+.opencode/
+.qoder/
+.roo/
+.skills/
+.trae/
