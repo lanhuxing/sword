@@ -11,6 +11,7 @@
 
 import { copyFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'fs'
 import { join, resolve, basename } from 'path'
+import { execSync } from 'child_process'
 import { fileURLToPath } from 'url'
 import { homedir } from 'os'
 
@@ -191,6 +192,18 @@ function main() {
   if (opts.list) {
     listTargets()
     return
+  }
+
+  // dist/ 不存在时自动构建
+  if (!existsSync(DIST_DIR)) {
+    console.log('  dist/ 不存在，正在自动构建...\n')
+    try {
+      execSync('node build.mjs', { cwd: ROOT, stdio: 'inherit' })
+      console.log()
+    } catch (e) {
+      console.error('  ✗ 自动构建失败，请手动运行: node build.mjs\n')
+      return
+    }
   }
 
   if (opts.all) {
